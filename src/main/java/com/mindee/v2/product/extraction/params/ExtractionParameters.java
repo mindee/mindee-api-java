@@ -39,7 +39,7 @@ public final class ExtractionParameters extends BaseProductParameters {
   /**
    * Dynamic changes to the data schema of the model for this inference.
    */
-  private final String dataSchema;
+  private final DataSchema dataSchema;
 
   private ExtractionParameters(
       String modelId,
@@ -50,7 +50,7 @@ public final class ExtractionParameters extends BaseProductParameters {
       Boolean polygon,
       Boolean confidence,
       String textContext,
-      String dataSchema
+      DataSchema dataSchema
   ) {
     super(modelId, alias, webhookIds);
     this.rag = rag;
@@ -81,7 +81,7 @@ public final class ExtractionParameters extends BaseProductParameters {
       parameters.put("text_context", this.getTextContext());
     }
     if (this.getDataSchema() != null) {
-      parameters.put("data_schema", this.getDataSchema());
+      parameters.put("data_schema", this.getDataSchema().toString());
     }
 
     return parameters;
@@ -106,7 +106,7 @@ public final class ExtractionParameters extends BaseProductParameters {
     private Boolean polygon = null;
     private Boolean confidence = null;
     private String textContext;
-    private String dataSchema;
+    private DataSchema dataSchema;
 
     Builder(String modelId) {
       super(modelId);
@@ -144,6 +144,18 @@ public final class ExtractionParameters extends BaseProductParameters {
 
     /** @param dataSchema {@link #dataSchema} */
     public Builder dataSchema(String dataSchema) {
+      this.dataSchema = dataSchema != null ? new DataSchema(dataSchema) : null;
+      return this;
+    }
+
+    /** @param dataSchema {@link #dataSchema} */
+    public Builder dataSchema(Map<String, Object> dataSchema) {
+      this.dataSchema = dataSchema != null ? new DataSchema(dataSchema) : null;
+      return this;
+    }
+
+    /** @param dataSchema {@link #dataSchema} */
+    public Builder dataSchema(DataSchema dataSchema) {
       this.dataSchema = dataSchema;
       return this;
     }
