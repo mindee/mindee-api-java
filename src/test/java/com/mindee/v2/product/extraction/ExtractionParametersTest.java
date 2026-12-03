@@ -1,9 +1,18 @@
 package com.mindee.v2.product.extraction;
 
+import static com.mindee.TestingUtilities.getV2ProductPath;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.mindee.v2.product.extraction.params.DataSchema;
 import com.mindee.v2.product.extraction.params.ExtractionParameters;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Map;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -11,7 +20,26 @@ import org.junit.jupiter.api.Test;
 @DisplayName("MindeeV2 - Extraction Parameters")
 public class ExtractionParametersTest {
   private static final String MODEL_ID = "test-model-id";
-  private static final String DATA_SCHEMA = "{\"fields\":{}}";
+  private static final Path REPLACE_PATH = getV2ProductPath(
+    "extraction/data_schema_replace_param.json"
+  );
+  private static final Map<String, Object> EXPECTED_DATA_SCHEMA_DICT;
+  private static final String EXPECTED_DATA_SCHEMA_STRING;
+  private static final DataSchema EXPECTED_DATA_SCHEMA_INSTANCE;
+
+  static {
+    try {
+      var fileContent = Files.readString(REPLACE_PATH).trim();
+      var objectMapper = new ObjectMapper();
+      EXPECTED_DATA_SCHEMA_DICT = objectMapper
+        .readValue(fileContent, new TypeReference<Map<String, Object>>() {
+        });
+      EXPECTED_DATA_SCHEMA_STRING = objectMapper.writeValueAsString(EXPECTED_DATA_SCHEMA_DICT);
+      EXPECTED_DATA_SCHEMA_INSTANCE = new DataSchema(EXPECTED_DATA_SCHEMA_DICT);
+    } catch (IOException e) {
+      throw new RuntimeException("Failed to initialize test data schema fixtures", e);
+    }
+  }
 
   @Test
   @DisplayName("should init with only required parameters")
@@ -42,7 +70,7 @@ public class ExtractionParametersTest {
       .polygon(true)
       .confidence(false)
       .textContext("test context")
-      .dataSchema(DATA_SCHEMA)
+      .dataSchema(EXPECTED_DATA_SCHEMA_STRING)
       .build();
 
     var requestParams = productParams.getRequestParameters();
@@ -54,7 +82,7 @@ public class ExtractionParametersTest {
     assertEquals("true", requestParams.get("polygon"));
     assertEquals("false", requestParams.get("confidence"));
     assertEquals("test context", requestParams.get("text_context"));
-    assertEquals(DATA_SCHEMA, requestParams.get("data_schema"));
+    assertEquals(EXPECTED_DATA_SCHEMA_STRING, requestParams.get("data_schema"));
   }
 
   @Nested
@@ -64,6 +92,8 @@ public class ExtractionParametersTest {
     @DisplayName("should leave unset when not provided")
     void dataSchema_shouldLeaveUnsetWhenNotProvided() {
       var inferenceParameters = ExtractionParameters.builder(MODEL_ID).build();
+      assertNull(inferenceParameters.getDataSchema());
+
       var requestParams = inferenceParameters.getRequestParameters();
       assertFalse(requestParams.containsKey("data_schema"));
     }
@@ -73,10 +103,38 @@ public class ExtractionParametersTest {
     void dataSchemaString_shouldInitialize() {
       var inferenceParameters = ExtractionParameters
         .builder(MODEL_ID)
-        .dataSchema(DATA_SCHEMA)
+        .dataSchema(EXPECTED_DATA_SCHEMA_STRING)
         .build();
+      assertEquals(EXPECTED_DATA_SCHEMA_STRING, inferenceParameters.getDataSchema().toString());
+
       var requestParams = inferenceParameters.getRequestParameters();
-      assertEquals(DATA_SCHEMA, requestParams.get("data_schema"));
+      assertEquals(EXPECTED_DATA_SCHEMA_STRING, requestParams.get("data_schema"));
+    }
+
+    @Test
+    @DisplayName("should initialize from a dictionary")
+    void dataSchemaDict_shouldInitialize() {
+      var inferenceParameters = ExtractionParameters
+        .builder(MODEL_ID)
+        .dataSchema(EXPECTED_DATA_SCHEMA_DICT)
+        .build();
+      assertEquals(EXPECTED_DATA_SCHEMA_STRING, inferenceParameters.getDataSchema().toString());
+
+      var requestParams = inferenceParameters.getRequestParameters();
+      assertEquals(EXPECTED_DATA_SCHEMA_STRING, requestParams.get("data_schema"));
+    }
+
+    @Test
+    @DisplayName("should initialize from an object instance")
+    void dataSchemaInstance_shouldInitialize() {
+      var inferenceParameters = ExtractionParameters
+        .builder(MODEL_ID)
+        .dataSchema(EXPECTED_DATA_SCHEMA_INSTANCE)
+        .build();
+      assertEquals(EXPECTED_DATA_SCHEMA_STRING, inferenceParameters.getDataSchema().toString());
+
+      var requestParams = inferenceParameters.getRequestParameters();
+      assertEquals(EXPECTED_DATA_SCHEMA_STRING, requestParams.get("data_schema"));
     }
   }
 }
