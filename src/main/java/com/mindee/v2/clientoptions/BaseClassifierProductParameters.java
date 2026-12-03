@@ -10,13 +10,13 @@ import lombok.Getter;
  */
 @Getter
 @EqualsAndHashCode(callSuper = true)
-public abstract class BaseClassificationProductParameters extends BaseProductParameters {
+public abstract class BaseClassifierProductParameters extends BaseProductParameters {
   /**
    * Pass additional context to the extraction model chained to this utility inference.
    */
   protected final String extractionTextContext;
 
-  protected BaseClassificationProductParameters(
+  protected BaseClassifierProductParameters(
       String modelId,
       String alias,
       String[] webhookIds,
