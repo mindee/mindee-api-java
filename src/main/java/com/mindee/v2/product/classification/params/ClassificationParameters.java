@@ -1,10 +1,10 @@
 package com.mindee.v2.product.classification.params;
 
-import com.mindee.v2.clientoptions.BaseClassificationProductParameters;
+import com.mindee.v2.clientoptions.BaseClassifierProductParameters;
 import com.mindee.v2.product.ProductAttributes;
 
 @ProductAttributes(slug = "classification")
-public class ClassificationParameters extends BaseClassificationProductParameters {
+public class ClassificationParameters extends BaseClassifierProductParameters {
   public ClassificationParameters(String modelId, String alias, String[] webhookIds) {
     this(modelId, alias, webhookIds, null);
   }
@@ -28,8 +28,7 @@ public class ClassificationParameters extends BaseClassificationProductParameter
     return new Builder(modelId);
   }
 
-  public static final class Builder
-      extends BaseClassificationProductParameters.BaseBuilder<Builder> {
+  public static final class Builder extends BaseClassifierProductParameters.BaseBuilder<Builder> {
 
     Builder(String modelId) {
       super(modelId);

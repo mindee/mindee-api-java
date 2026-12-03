@@ -1,10 +1,10 @@
 package com.mindee.v2.product.crop.params;
 
-import com.mindee.v2.clientoptions.BaseClassificationProductParameters;
+import com.mindee.v2.clientoptions.BaseClassifierProductParameters;
 import com.mindee.v2.product.ProductAttributes;
 
 @ProductAttributes(slug = "crop")
-public class CropParameters extends BaseClassificationProductParameters {
+public class CropParameters extends BaseClassifierProductParameters {
 
   public CropParameters(String modelId, String alias, String[] webhookIds) {
     this(modelId, alias, webhookIds, null);
@@ -29,8 +29,7 @@ public class CropParameters extends BaseClassificationProductParameters {
     return new Builder(modelId);
   }
 
-  public static final class Builder
-      extends BaseClassificationProductParameters.BaseBuilder<Builder> {
+  public static final class Builder extends BaseClassifierProductParameters.BaseBuilder<Builder> {
 
     Builder(String modelId) {
       super(modelId);
