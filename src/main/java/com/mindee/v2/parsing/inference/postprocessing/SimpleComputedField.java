@@ -4,6 +4,7 @@ import static com.mindee.parsing.SummaryHelper.formatForDisplay;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 
@@ -13,6 +14,7 @@ import lombok.Getter;
 @Getter
 @EqualsAndHashCode(callSuper = true)
 @JsonIgnoreProperties(ignoreUnknown = true)
+@JsonDeserialize(using = SimpleComputedFieldDeserializer.class)
 public final class SimpleComputedField extends BaseComputedField {
 
   /**
