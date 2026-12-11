@@ -559,6 +559,62 @@ class ExtractionResponseTest {
   }
 
   @Test
+  @DisplayName("computed fields must deserialize successfully when all are filled")
+  void postprocessing_allFilled_mustDeserializeSuccessfully() throws IOException {
+    var response = loadResponse("postprocessing/response_all_filled.json");
+    var inference = response.getInference();
+    assertNotNull(inference);
+
+    var result = inference.getResult();
+    assertNotNull(result.getComputedFields());
+    assertEquals(5, result.getComputedFields().size());
+    assertTrue((Boolean) result.getComputedFields().getSimpleField("is_adult").getValue());
+    assertEquals(
+      "123 ANY STREET, TORONTO, ON, MOM OMO, Canada",
+      result.getComputedFields().getSimpleField("complete_address").getValue()
+    );
+    assertEquals(
+      -924.0,
+      ((Number) result.getComputedFields().getSimpleField("days_valid").getValue()).doubleValue()
+    );
+    assertEquals(1, result.getComputedFields().getListField("given_names_list").getItems().size());
+
+    var holder = result.getComputedFields().getObjectField("holder");
+    assertNotNull(holder);
+    assertEquals(1, holder.getListField("given_names").getItems().size());
+    assertEquals(
+      "JANE",
+      holder.getListField("given_names").getItems().get(0).getSimpleField().getValue()
+    );
+    assertEquals("DOE", holder.getSimpleField("surnames").getValue());
+    assertEquals("1975-11-20", holder.getSimpleField("date_of_birth").getValue());
+
+    assertStringEqualsFile(
+      response.toString(),
+      getV2ProductPath("extraction/postprocessing/response_all_filled.rst")
+    );
+  }
+
+  @Test
+  @DisplayName("computed field error details must be exposed")
+  void postprocessing_oneError_mustExposeErrorDetails() throws IOException {
+    var response = loadResponse("postprocessing/response_one_error.json");
+    var inference = response.getInference();
+    assertNotNull(inference);
+
+    var result = inference.getResult();
+    assertNotNull(result.getComputedFields());
+    assertEquals(5, result.getComputedFields().size());
+
+    var errorField = result.getComputedFields().get("complete_address");
+    assertNull(errorField.getSimpleField().getValue());
+    assertNotNull(errorField.getError());
+    assertTrue(errorField.hasError());
+    assertEquals("input_error", errorField.getError().getCode());
+    assertTrue(errorField.getError().getMessage().contains("no populated components"));
+  }
+
+  @Test
   @DisplayName("should be present and true when enabled")
   void textContext_mustBePresentAndTrue() throws IOException {
     var resp = loadResponse("text_context_enabled.json");
