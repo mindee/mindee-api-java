@@ -60,4 +60,21 @@ public class DynamicComputedField {
   public boolean hasError() {
     return getError() != null;
   }
+
+  /**
+   * String representation of the computed field.
+   */
+  @Override
+  public String toString() {
+    if (type == ComputedFieldType.SIMPLE_FIELD) {
+      return simpleField != null ? simpleField.toString() : "";
+    }
+    if (type == ComputedFieldType.LIST_FIELD) {
+      return listField != null ? listField.toString() : "";
+    }
+    if (type == ComputedFieldType.OBJECT_FIELD) {
+      return objectField != null ? objectField.toString() : "";
+    }
+    return "";
+  }
 }

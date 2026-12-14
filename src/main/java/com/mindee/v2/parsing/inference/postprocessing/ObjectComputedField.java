@@ -87,4 +87,22 @@ public class ObjectComputedField extends BaseComputedField {
     }
     return objectFields;
   }
+
+  /**
+   * Formatted string representation of the object computed field.
+   */
+  @Override
+  public String toString() {
+    return toString(0);
+  }
+
+  /**
+   * Formatted string representation of the object computed field, indented relative to its
+   * parent context.
+   *
+   * @param indent indent level of the parent context (each level equals two spaces)
+   */
+  public String toString(int indent) {
+    return fields != null ? fields.toString(indent + 1) : "";
+  }
 }

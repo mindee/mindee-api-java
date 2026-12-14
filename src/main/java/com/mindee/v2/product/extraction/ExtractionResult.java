@@ -2,6 +2,7 @@ package com.mindee.v2.product.extraction;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.mindee.parsing.SummaryHelper;
 import com.mindee.v2.parsing.inference.RagMetadata;
 import com.mindee.v2.parsing.inference.RawText;
 import com.mindee.v2.parsing.inference.field.InferenceFields;
@@ -52,6 +53,11 @@ public final class ExtractionResult {
     joiner.add("Fields").add("======");
     joiner.add(fields.toString());
 
-    return joiner.toString();
+    if (computedFields != null && !computedFields.isEmpty()) {
+      joiner.add("").add("Computed Fields").add("===============");
+      joiner.add(computedFields.toString());
+    }
+
+    return SummaryHelper.cleanSummary(joiner.toString());
   }
 }
