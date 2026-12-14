@@ -6,6 +6,7 @@
 - Run `prek run -a` to lint and format the code.
 
 ## Testing
+- Test fixtures are located in the `./src/tests/resources` directory, this is a git submodule.
 - We do not support direct initialization of classes with a builder pattern.
   When testing, these classes should only be initialized using the builder pattern.
 
