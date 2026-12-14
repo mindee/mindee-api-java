@@ -17,30 +17,39 @@ public final class InferenceFields extends LinkedHashMap<String, DynamicField> {
    * Retrieves the field as a {@link SimpleField}.
    *
    * @param fieldName the name of the field
+   * @return the corresponding {@link SimpleField}, or {@code null} if no field exists for
+   * {@code fieldName}
    * @throws IllegalStateException if the field is not a SimpleField
    */
   public SimpleField getSimpleField(String fieldName) throws IllegalStateException {
-    return this.get(fieldName).getSimpleField();
+    DynamicField field = this.get(fieldName);
+    return field != null ? field.getSimpleField() : null;
   }
 
   /**
    * Retrieves the field as a {@link ListField}.
    *
    * @param fieldName the name of the field
+   * @return the corresponding {@link ListField}, or {@code null} if no field exists for
+   * {@code fieldName}
    * @throws IllegalStateException if the field is not a ListField
    */
   public ListField getListField(String fieldName) throws IllegalStateException {
-    return this.get(fieldName).getListField();
+    DynamicField field = this.get(fieldName);
+    return field != null ? field.getListField() : null;
   }
 
   /**
    * Retrieves the field as an {@link ObjectField}.
    *
    * @param fieldName the name of the field
+   * @return the corresponding {@link ObjectField}, or {@code null} if no field exists for
+   * {@code fieldName}
    * @throws IllegalStateException if the field is not a ObjectField
    */
   public ObjectField getObjectField(String fieldName) throws IllegalStateException {
-    return this.get(fieldName).getObjectField();
+    DynamicField field = this.get(fieldName);
+    return field != null ? field.getObjectField() : null;
   }
 
   public String toString(int indent) {

@@ -16,27 +16,36 @@ public final class ComputedFields extends LinkedHashMap<String, DynamicComputedF
    * Retrieves the field as a {@link SimpleComputedField}.
    *
    * @param fieldName the name of the field
+   * @return the corresponding {@link SimpleComputedField}, or {@code null} if no field exists
+   * for {@code fieldName}
    */
   public SimpleComputedField getSimpleField(String fieldName) {
-    return this.get(fieldName).getSimpleField();
+    DynamicComputedField field = this.get(fieldName);
+    return field != null ? field.getSimpleField() : null;
   }
 
   /**
    * Retrieves the field as a {@link ListComputedField}.
    *
    * @param fieldName the name of the field
+   * @return the corresponding {@link ListComputedField}, or {@code null} if no field exists
+   * for {@code fieldName}
    */
   public ListComputedField getListField(String fieldName) {
-    return this.get(fieldName).getListField();
+    DynamicComputedField field = this.get(fieldName);
+    return field != null ? field.getListField() : null;
   }
 
   /**
    * Retrieves the field as an {@link ObjectComputedField}.
    *
    * @param fieldName the name of the field
+   * @return the corresponding {@link ObjectComputedField}, or {@code null} if no field exists
+   * for {@code fieldName}
    */
   public ObjectComputedField getObjectField(String fieldName) {
-    return this.get(fieldName).getObjectField();
+    DynamicComputedField field = this.get(fieldName);
+    return field != null ? field.getObjectField() : null;
   }
 
   /**

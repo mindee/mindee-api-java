@@ -87,8 +87,7 @@ public class ObjectField extends BaseField {
    *
    * @param fieldKey the name/key of the field to retrieve
    * @return the corresponding {@link SimpleField}, or {@code null} if {@code fields} is
-   * {@code null}
-   * or if no field exists for {@code fieldKey} (depending on {@code fields}' behavior)
+   * {@code null} or if no field exists for {@code fieldKey}
    * @throws IllegalStateException if the referenced field exists but is not of type
    * {@code SIMPLE_FIELD}
    */
@@ -104,8 +103,7 @@ public class ObjectField extends BaseField {
    *
    * @param fieldKey the name/key of the field to retrieve
    * @return the corresponding {@link ListField}, or {@code null} if {@code fields} is
-   * {@code null}
-   * or if no field exists for {@code fieldKey} (depending on {@code fields}' behavior)
+   * {@code null} or if no field exists for {@code fieldKey}
    * @throws IllegalStateException if the referenced field exists but is not of type
    * {@code LIST_FIELD}
    */
@@ -121,8 +119,7 @@ public class ObjectField extends BaseField {
    *
    * @param fieldKey the name/key of the field to retrieve
    * @return the corresponding {@link ObjectField}, or {@code null} if {@code fields} is
-   * {@code null}
-   * or if no field exists for {@code fieldKey} (depending on {@code fields}' behavior)
+   * {@code null} or if no field exists for {@code fieldKey}
    * @throws IllegalStateException if the referenced field exists but is not of type
    * {@code OBJECT_FIELD}
    */
