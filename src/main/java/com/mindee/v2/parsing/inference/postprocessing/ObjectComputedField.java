@@ -105,4 +105,16 @@ public class ObjectComputedField extends BaseComputedField {
   public String toString(int indent) {
     return fields != null ? fields.toString(indent + 1) : "";
   }
+
+  /**
+   * Formatted string representation suitable for embedding directly after a list bullet, where
+   * the bullet marker itself already accounts for one level of visual indentation. Identical to
+   * {@link #toString(int)}, except the leading padding of the first line is stripped so it
+   * doesn't duplicate the indentation already provided by the bullet.
+   *
+   * @param indent indent level of the parent context (each level equals two spaces)
+   */
+  public String toStringFromList(int indent) {
+    return fields != null ? fields.toString(indent + 1).stripLeading() : "";
+  }
 }

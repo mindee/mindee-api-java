@@ -52,7 +52,22 @@ public final class ListComputedField extends BaseComputedField {
     StringBuilder builder = new StringBuilder();
 
     for (DynamicComputedField item : items) {
-      builder.append(separator).append(item);
+      builder.append(separator);
+      if (
+        item != null
+          && item.getType() == ComputedFieldType.OBJECT_FIELD
+          && item.getObjectField() != null
+      ) {
+        builder.append(item.getObjectField().toStringFromList(indent + 1));
+      } else if (
+        item != null
+          && item.getType() == ComputedFieldType.LIST_FIELD
+          && item.getListField() != null
+      ) {
+        builder.append(item.getListField().toString(indent + 1));
+      } else {
+        builder.append(item);
+      }
     }
 
     return builder.toString();
