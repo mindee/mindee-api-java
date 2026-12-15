@@ -1,3 +1,10 @@
+## Code Creation
+- Limit actions to what is asked for, don't fix or add anything on your own. Don't be eager.
+  If there are problems, unforseen consequences, or inconsistencies with instructions: stop and ask for clarification or confirmation.
+- Method and class descriptions should be succint and to the point.
+  Never describe in detail *what* is done, this is what the code is for.
+  If you feel it's important to describe *why* something is done, ask for confirmation before writing.
+
 ## Code Converting
 - When given code in another language for conversion, keep the original's overall naming for class, variable, and function names.
   Only adjust as needed to conform to Java conventions, ex `my_method` becomes `myMethod`, `MyMethodAsync` (C#) becomes `myMethod`.
@@ -6,7 +13,10 @@
 - Run `prek run -a` to lint and format the code.
 
 ## Testing
-- Test fixtures are located in the `./src/tests/resources` directory, this is a git submodule.
+- Test fixtures are located in the `./src/tests/resources` directory, this is a submodule shared with other Mindee SDKs.
+- Prefer higher level tests using the shared fixtures rather than low-level tests using inline fixtures.
+- Test descriptions are in indicative mood, i.e. "X does Y" or "X does Y when Z".
+  Descriptions must be unique within their test suite/class.
 - We do not support direct initialization of classes with a builder pattern.
   When testing, these classes should only be initialized using the builder pattern.
 

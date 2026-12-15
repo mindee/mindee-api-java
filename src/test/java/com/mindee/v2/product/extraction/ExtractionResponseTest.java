@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -59,7 +60,7 @@ class ExtractionResponseTest {
   }
 
   @Test
-  @DisplayName("all properties must be valid")
+  @DisplayName("all properties are valid")
   void financialDocument_whenEmpty_mustHaveValidProperties() throws IOException {
     var response = loadResponse("financial_document/blank.json");
     var fields = response.getInference().getResult().getFields();
@@ -106,7 +107,7 @@ class ExtractionResponseTest {
   }
 
   @Test
-  @DisplayName("every exposed property must be valid and consistent")
+  @DisplayName("every exposed property is valid and consistent")
   void financialDocument_whenComplete_mustHaveValidProperties() throws IOException {
     var response = loadResponse("financial_document/complete.json");
     ExtractionInference inference = response.getInference();
@@ -174,7 +175,50 @@ class ExtractionResponseTest {
   }
 
   @Test
-  @DisplayName("all nested structures must be typed correctly")
+  @DisplayName("exposes polygon coordinates and confidence comparisons")
+  void financialDocument_withCoordinates_mustExposePolygonAndConfidenceComparisons() throws IOException {
+    var response = loadResponse("financial_document/complete_with_coordinates.json");
+    assertNotNull(response.getInference());
+
+    SimpleField dateField = response
+      .getInference()
+      .getResult()
+      .getFields()
+      .get("date")
+      .getSimpleField();
+    assertNotNull(dateField.getLocations());
+    assertNotNull(dateField.getLocations().get(0));
+    assertEquals(0, dateField.getLocations().get(0).getPage());
+
+    Polygon polygon = dateField.getLocations().get(0).getPolygon();
+    List<Point> coords = polygon.getCoordinates();
+    assertEquals(4, coords.size());
+
+    assertEquals(0.948979073166918, coords.get(0).getX(), 1e-9);
+    assertEquals(0.23097924535067715, coords.get(0).getY(), 1e-9);
+
+    assertEquals(0.85422, coords.get(1).getX(), 1e-9);
+    assertEquals(0.230072, coords.get(1).getY(), 1e-9);
+
+    assertEquals(0.8540899268330819, coords.get(2).getX(), 1e-9);
+    assertEquals(0.24365775464932288, coords.get(2).getY(), 1e-9);
+
+    assertEquals(0.948849, coords.get(3).getX(), 1e-9);
+    assertEquals(0.244565, coords.get(3).getY(), 1e-9);
+
+    FieldConfidence confidence = dateField.getConfidence();
+    assertEquals(FieldConfidence.Medium, confidence);
+
+    assertTrue(confidence.greaterThan(FieldConfidence.Low));
+    assertTrue(confidence.greaterThanOrEqual(FieldConfidence.Low));
+    assertTrue(confidence.greaterThanOrEqual(FieldConfidence.Medium));
+    assertTrue(confidence.lessThanOrEqual(FieldConfidence.Medium));
+    assertTrue(confidence.lessThanOrEqual(FieldConfidence.Certain));
+    assertTrue(confidence.lessThan(FieldConfidence.Certain));
+  }
+
+  @Test
+  @DisplayName("all nested structures are typed correctly")
   void deepNestedFields_mustExposeCorrectTypes() throws IOException {
     var response = loadResponse("deep_nested_fields.json");
     ExtractionInference inference = response.getInference();
@@ -227,7 +271,7 @@ class ExtractionResponseTest {
   }
 
   @Test
-  @DisplayName("file properties must be exposed")
+  @DisplayName("file properties are exposed")
   void standardFieldTypes_mustExposeFileValues() throws IOException {
     var response = loadResponse("standard_field_types.json");
     ExtractionInference inference = response.getInference();
@@ -242,7 +286,7 @@ class ExtractionResponseTest {
   }
 
   @Test
-  @DisplayName("simple fields must be recognised")
+  @DisplayName("simple fields are recognised")
   void standardFieldTypes_mustExposeSimpleFieldValues() throws IOException {
     var response = loadResponse("standard_field_types.json");
     ExtractionInference inference = response.getInference();
@@ -301,7 +345,7 @@ class ExtractionResponseTest {
   }
 
   @Test
-  @DisplayName("simple list fields must be recognised")
+  @DisplayName("simple list fields are recognised")
   void standardFieldTypes_mustExposeSimpleListFieldValues() throws IOException {
     var response = loadResponse("standard_field_types.json");
     var inference = response.getInference();
@@ -339,7 +383,7 @@ class ExtractionResponseTest {
   }
 
   @Test
-  @DisplayName("simple / object / list variants must be recognised")
+  @DisplayName("simple / object / list variants are recognised")
   void standardFieldTypes_mustExposeObjectFieldValues() throws IOException {
     var response = loadResponse("standard_field_types.json");
     var inference = response.getInference();
@@ -373,7 +417,7 @@ class ExtractionResponseTest {
   }
 
   @Test
-  @DisplayName("object list fields must be recognised")
+  @DisplayName("object list fields are recognised")
   void standardFieldTypes_mustExposeObjectListFieldValues() throws IOException {
     var response = loadResponse("standard_field_types.json");
     var inference = response.getInference();
@@ -459,7 +503,7 @@ class ExtractionResponseTest {
   }
 
   @Test
-  @DisplayName("confidence and locations must be usable")
+  @DisplayName("confidence and locations are usable")
   void standardFieldTypes_mustHaveLocations() throws IOException {
     var response = loadResponse("standard_field_types.json");
     var inference = response.getInference();
@@ -495,7 +539,7 @@ class ExtractionResponseTest {
   }
 
   @Test
-  @DisplayName("RST output must be valid")
+  @DisplayName("RST output is valid")
   void rstOutput_mustBeValid() throws IOException {
     var response = loadResponse("standard_field_types.json");
     assertStringEqualsFile(
@@ -505,7 +549,7 @@ class ExtractionResponseTest {
   }
 
   @Test
-  @DisplayName("raw texts option must be parsed and exposed")
+  @DisplayName("raw texts option is parsed and exposed")
   void rawText_whenActivated_mustExposeProperties() throws IOException {
     var response = loadResponse("raw_texts.json");
     var inference = response.getInference();
@@ -535,7 +579,7 @@ class ExtractionResponseTest {
   }
 
   @Test
-  @DisplayName("RAG metadata when matched")
+  @DisplayName("RAG metadata is exposed when matched")
   void rag_whenMatched_mustExposeProperties() throws IOException {
     var response = loadResponse("rag_matched.json");
     var inference = response.getInference();
@@ -547,7 +591,7 @@ class ExtractionResponseTest {
   }
 
   @Test
-  @DisplayName("RAG metadata when not matched")
+  @DisplayName("RAG metadata is exposed when not matched")
   void rag_whenNotMatched_mustExposeProperties() throws IOException {
     var response = loadResponse("rag_not_matched.json");
     var inference = response.getInference();
@@ -565,29 +609,31 @@ class ExtractionResponseTest {
     var inference = response.getInference();
     assertNotNull(inference);
 
-    var result = inference.getResult();
-    assertNotNull(result.getComputedFields());
-    assertEquals(5, result.getComputedFields().size());
-    assertTrue((Boolean) result.getComputedFields().getSimpleField("is_adult").getValue());
+    var computedFields = inference.getResult().getComputedFields();
+    assertNotNull(computedFields);
+    assertEquals(5, computedFields.size());
+    assertTrue((Boolean) computedFields.getSimpleField("is_adult").getValue());
     assertEquals(
       "123 ANY STREET, TORONTO, ON, MOM OMO, Canada",
-      result.getComputedFields().getSimpleField("complete_address").getValue()
+      computedFields.getSimpleField("complete_address").getValue()
     );
     assertEquals(
       -924.0,
-      ((Number) result.getComputedFields().getSimpleField("days_valid").getValue()).doubleValue()
+      ((Number) computedFields.getSimpleField("days_valid").getValue()).doubleValue()
     );
-    assertEquals(1, result.getComputedFields().getListField("given_names_list").getItems().size());
+    assertEquals(2, computedFields.getListField("given_names_list").getItems().size());
 
-    var holder = result.getComputedFields().getObjectField("holder");
+    var holder = computedFields.getObjectField("holder");
     assertNotNull(holder);
-    assertEquals(1, holder.getListField("given_names").getItems().size());
+    assertEquals(2, holder.getListField("given_names").getItems().size());
     assertEquals(
       "JANE",
       holder.getListField("given_names").getItems().get(0).getSimpleField().getValue()
     );
     assertEquals("DOE", holder.getSimpleField("surnames").getValue());
     assertEquals("1975-11-20", holder.getSimpleField("date_of_birth").getValue());
+    assertEquals(51.0, ((Number) holder.getSimpleField("age").getValue()).doubleValue());
+    assertEquals("TORONTO", holder.getObjectField("details").getSimpleField("city").getValue());
 
     assertStringEqualsFile(
       response.toString(),
@@ -596,9 +642,9 @@ class ExtractionResponseTest {
   }
 
   @Test
-  @DisplayName("computed field error details must be exposed")
+  @DisplayName("computed field error details are exposed")
   void postprocessing_oneError_mustExposeErrorDetails() throws IOException {
-    var response = loadResponse("postprocessing/response_one_error.json");
+    var response = loadResponse("postprocessing/response_errors.json");
     var inference = response.getInference();
     assertNotNull(inference);
 
@@ -612,10 +658,22 @@ class ExtractionResponseTest {
     assertTrue(errorField.hasError());
     assertEquals("input_error", errorField.getError().getCode());
     assertTrue(errorField.getError().getMessage().contains("no populated components"));
+
+    var holderField = result.getComputedFields().get("holder");
+    assertNotNull(holderField.getObjectField());
+    assertNull(holderField.getSimpleField());
+    assertNull(holderField.getListField());
+    assertNotNull(holderField.getObjectField().getFields());
+    assertTrue(holderField.getObjectField().getFields().isEmpty());
+    assertNotNull(holderField.getError());
+    assertTrue(holderField.hasError());
+    assertEquals("computation_failed", holderField.getError().getCode());
+    assertEquals("Failed to compute object fields.", holderField.getError().getMessage());
+    assertSame(holderField.getError(), holderField.getObjectField().getError());
   }
 
   @Test
-  @DisplayName("should be present and true when enabled")
+  @DisplayName("text context is present and true when enabled")
   void textContext_mustBePresentAndTrue() throws IOException {
     var resp = loadResponse("text_context_enabled.json");
     ExtractionInference inference = resp.getInference();
@@ -624,7 +682,7 @@ class ExtractionResponseTest {
   }
 
   @Test
-  @DisplayName("should be present and true when enabled")
+  @DisplayName("data schema is present and true when enabled")
   void dataSchema_mustBePresentAndTrue() throws IOException {
     var resp = loadResponse("data_schema_replace.json");
     ExtractionInference inference = resp.getInference();
