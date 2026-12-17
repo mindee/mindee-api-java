@@ -61,7 +61,7 @@ class ExtractionResponseTest {
 
   @Test
   @DisplayName("all properties are valid")
-  void financialDocument_whenEmpty_mustHaveValidProperties() throws IOException {
+  void financialDocument_whenEmpty_hasValidProperties() throws IOException {
     var response = loadResponse("financial_document/blank.json");
     var fields = response.getInference().getResult().getFields();
 
@@ -108,7 +108,7 @@ class ExtractionResponseTest {
 
   @Test
   @DisplayName("every exposed property is valid and consistent")
-  void financialDocument_whenComplete_mustHaveValidProperties() throws IOException {
+  void financialDocument_whenComplete_hasValidProperties() throws IOException {
     var response = loadResponse("financial_document/complete.json");
     ExtractionInference inference = response.getInference();
     assertNotNull(inference);
@@ -176,7 +176,7 @@ class ExtractionResponseTest {
 
   @Test
   @DisplayName("exposes polygon coordinates and confidence comparisons")
-  void financialDocument_withCoordinates_mustExposePolygonAndConfidenceComparisons() throws IOException {
+  void financialDocument_withCoordinates_exposesPolygonAndConfidenceComparisons() throws IOException {
     var response = loadResponse("financial_document/complete_with_coordinates.json");
     assertNotNull(response.getInference());
 
@@ -219,7 +219,7 @@ class ExtractionResponseTest {
 
   @Test
   @DisplayName("all nested structures are typed correctly")
-  void deepNestedFields_mustExposeCorrectTypes() throws IOException {
+  void deepNestedFields_areTypedCorrectly() throws IOException {
     var response = loadResponse("deep_nested_fields.json");
     ExtractionInference inference = response.getInference();
     assertNotNull(inference);
@@ -272,7 +272,7 @@ class ExtractionResponseTest {
 
   @Test
   @DisplayName("file properties are exposed")
-  void standardFieldTypes_mustExposeFileValues() throws IOException {
+  void standardFieldTypes_exposesFileProperties() throws IOException {
     var response = loadResponse("standard_field_types.json");
     ExtractionInference inference = response.getInference();
     assertNotNull(inference);
@@ -287,7 +287,7 @@ class ExtractionResponseTest {
 
   @Test
   @DisplayName("simple fields are recognised")
-  void standardFieldTypes_mustExposeSimpleFieldValues() throws IOException {
+  void standardFieldTypes_recognisesSimpleFields() throws IOException {
     var response = loadResponse("standard_field_types.json");
     ExtractionInference inference = response.getInference();
     assertNotNull(inference);
@@ -346,7 +346,7 @@ class ExtractionResponseTest {
 
   @Test
   @DisplayName("simple list fields are recognised")
-  void standardFieldTypes_mustExposeSimpleListFieldValues() throws IOException {
+  void standardFieldTypes_recognisesSimpleListFields() throws IOException {
     var response = loadResponse("standard_field_types.json");
     var inference = response.getInference();
     assertNotNull(inference);
@@ -383,8 +383,8 @@ class ExtractionResponseTest {
   }
 
   @Test
-  @DisplayName("simple / object / list variants are recognised")
-  void standardFieldTypes_mustExposeObjectFieldValues() throws IOException {
+  @DisplayName("object field variants are recognised")
+  void standardFieldTypes_recognisesObjectFields() throws IOException {
     var response = loadResponse("standard_field_types.json");
     var inference = response.getInference();
     assertNotNull(inference);
@@ -418,7 +418,7 @@ class ExtractionResponseTest {
 
   @Test
   @DisplayName("object list fields are recognised")
-  void standardFieldTypes_mustExposeObjectListFieldValues() throws IOException {
+  void standardFieldTypes_recognisesObjectListFields() throws IOException {
     var response = loadResponse("standard_field_types.json");
     var inference = response.getInference();
     assertNotNull(inference);
@@ -468,7 +468,7 @@ class ExtractionResponseTest {
 
   @Test
   @DisplayName("allow getting fields using generics")
-  void standardFieldTypes_getWithGenerics() throws IOException {
+  void standardFieldTypes_allowsGettingFieldsUsingGenerics() throws IOException {
     var response = loadResponse("standard_field_types.json");
     var inference = response.getInference();
     assertNotNull(inference);
@@ -504,7 +504,7 @@ class ExtractionResponseTest {
 
   @Test
   @DisplayName("confidence and locations are usable")
-  void standardFieldTypes_mustHaveLocations() throws IOException {
+  void standardFieldTypes_exposesUsableConfidenceAndLocations() throws IOException {
     var response = loadResponse("standard_field_types.json");
     var inference = response.getInference();
     assertNotNull(inference);
@@ -540,7 +540,7 @@ class ExtractionResponseTest {
 
   @Test
   @DisplayName("RST output is valid")
-  void rstOutput_mustBeValid() throws IOException {
+  void rstOutput_isValid() throws IOException {
     var response = loadResponse("standard_field_types.json");
     assertStringEqualsFile(
       response.toString(),
@@ -550,7 +550,7 @@ class ExtractionResponseTest {
 
   @Test
   @DisplayName("raw texts option is parsed and exposed")
-  void rawText_whenActivated_mustExposeProperties() throws IOException {
+  void rawText_whenActivated_isParsedAndExposed() throws IOException {
     var response = loadResponse("raw_texts.json");
     var inference = response.getInference();
     assertNotNull(inference);
@@ -580,7 +580,7 @@ class ExtractionResponseTest {
 
   @Test
   @DisplayName("RAG metadata is exposed when matched")
-  void rag_whenMatched_mustExposeProperties() throws IOException {
+  void rag_whenMatched_exposesMetadata() throws IOException {
     var response = loadResponse("rag_matched.json");
     var inference = response.getInference();
     assertNotNull(inference);
@@ -592,7 +592,7 @@ class ExtractionResponseTest {
 
   @Test
   @DisplayName("RAG metadata is exposed when not matched")
-  void rag_whenNotMatched_mustExposeProperties() throws IOException {
+  void rag_whenNotMatched_exposesMetadata() throws IOException {
     var response = loadResponse("rag_not_matched.json");
     var inference = response.getInference();
     assertNotNull(inference);
@@ -604,7 +604,7 @@ class ExtractionResponseTest {
 
   @Test
   @DisplayName("computed fields deserialize successfully when all are filled")
-  void postprocessing_allFilled_mustDeserializeSuccessfully() throws IOException {
+  void postprocessing_whenAllFilled_deserializesComputedFields() throws IOException {
     var response = loadResponse("postprocessing/response_all_filled.json");
     var inference = response.getInference();
     assertNotNull(inference);
@@ -643,7 +643,7 @@ class ExtractionResponseTest {
 
   @Test
   @DisplayName("computed field error details are exposed")
-  void postprocessing_oneError_mustExposeErrorDetails() throws IOException {
+  void postprocessing_whenOneError_exposesErrorDetails() throws IOException {
     var response = loadResponse("postprocessing/response_errors.json");
     var inference = response.getInference();
     assertNotNull(inference);
@@ -674,7 +674,7 @@ class ExtractionResponseTest {
 
   @Test
   @DisplayName("text context is present and true when enabled")
-  void textContext_mustBePresentAndTrue() throws IOException {
+  void textContext_whenEnabled_isPresentAndTrue() throws IOException {
     var resp = loadResponse("text_context_enabled.json");
     ExtractionInference inference = resp.getInference();
     assertNotNull(inference);
@@ -683,7 +683,7 @@ class ExtractionResponseTest {
 
   @Test
   @DisplayName("data schema is present and true when enabled")
-  void dataSchema_mustBePresentAndTrue() throws IOException {
+  void dataSchema_whenEnabled_isPresentAndTrue() throws IOException {
     var resp = loadResponse("data_schema_replace.json");
     ExtractionInference inference = resp.getInference();
     assertNotNull(inference);
