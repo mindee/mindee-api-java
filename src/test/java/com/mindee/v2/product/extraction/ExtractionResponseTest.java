@@ -626,10 +626,7 @@ class ExtractionResponseTest {
     var holder = computedFields.getObjectField("holder");
     assertNotNull(holder);
     assertEquals(2, holder.getListField("given_names").getItems().size());
-    assertEquals(
-      "JANE",
-      holder.getListField("given_names").getItems().get(0).getSimpleField().getValue()
-    );
+    assertEquals("JANE", holder.getListField("given_names").getSimpleItems().get(0).getValue());
     assertEquals("DOE", holder.getSimpleField("surnames").getValue());
     assertEquals("1975-11-20", holder.getSimpleField("date_of_birth").getValue());
     assertEquals(51.0, ((Number) holder.getSimpleField("age").getValue()).doubleValue());
@@ -656,8 +653,9 @@ class ExtractionResponseTest {
     assertNull(errorField.getSimpleField().getValue());
     assertNotNull(errorField.getError());
     assertTrue(errorField.hasError());
-    assertEquals("input_error", errorField.getError().getCode());
-    assertTrue(errorField.getError().getMessage().contains("no populated components"));
+    assertEquals("POSTPROC-001", errorField.getError().getCode());
+    assertEquals("Postprocessing Input Error", errorField.getError().getTitle());
+    assertTrue(errorField.getError().getDetail().contains("no populated components"));
 
     var holderField = result.getComputedFields().get("holder");
     assertNotNull(holderField.getObjectField());
@@ -667,8 +665,9 @@ class ExtractionResponseTest {
     assertTrue(holderField.getObjectField().getFields().isEmpty());
     assertNotNull(holderField.getError());
     assertTrue(holderField.hasError());
-    assertEquals("computation_failed", holderField.getError().getCode());
-    assertEquals("Failed to compute object fields.", holderField.getError().getMessage());
+    assertEquals("POSTPROC-002", holderField.getError().getCode());
+    assertEquals("Postprocessing Execution Error", holderField.getError().getTitle());
+    assertTrue(holderField.getError().getDetail().contains("compute object"));
     assertSame(holderField.getError(), holderField.getObjectField().getError());
   }
 

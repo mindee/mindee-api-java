@@ -17,22 +17,28 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public final class PostprocessingError {
   /**
-   * Postprocessing error code.
+   * A machine-readable code specific to the occurrence of the problem.
    */
   @JsonProperty("code")
   private String code;
 
   /**
-   * Postprocessing error message.
+   * A human-readable explanation specific to the occurrence of the problem.
    */
-  @JsonProperty("message")
-  private String message;
+  @JsonProperty("detail")
+  private String detail;
+
+  /**
+   * A short, human-readable summary of the problem.
+   */
+  @JsonProperty("title")
+  private String title;
 
   @Override
   public String toString() {
     if (code == null || code.isEmpty()) {
-      return message != null ? message : "";
+      return detail != null ? detail : "";
     }
-    return "[" + code + "] " + message;
+    return "[" + code + "] " + title + ": " + detail;
   }
 }
