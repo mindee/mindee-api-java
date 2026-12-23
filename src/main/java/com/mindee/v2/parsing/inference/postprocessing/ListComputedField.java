@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
+import java.util.ArrayList;
 import java.util.List;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -28,6 +29,51 @@ public final class ListComputedField extends BaseComputedField {
   public ListComputedField(List<DynamicComputedField> items, PostprocessingError error) {
     super(error);
     this.items = items;
+  }
+
+  /**
+   * Items of the list that are simple computed fields, in order.
+   */
+  public List<SimpleComputedField> getSimpleItems() {
+    List<SimpleComputedField> simpleItems = new ArrayList<>();
+    if (items != null) {
+      for (DynamicComputedField item : items) {
+        if (item != null && item.getType() == ComputedFieldType.SIMPLE_FIELD) {
+          simpleItems.add(item.getSimpleField());
+        }
+      }
+    }
+    return simpleItems;
+  }
+
+  /**
+   * Items of the list that are object computed fields, in order.
+   */
+  public List<ObjectComputedField> getObjectItems() {
+    List<ObjectComputedField> objectItems = new ArrayList<>();
+    if (items != null) {
+      for (DynamicComputedField item : items) {
+        if (item != null && item.getType() == ComputedFieldType.OBJECT_FIELD) {
+          objectItems.add(item.getObjectField());
+        }
+      }
+    }
+    return objectItems;
+  }
+
+  /**
+   * Items of the list that are list computed fields, in order.
+   */
+  public List<ListComputedField> getListItems() {
+    List<ListComputedField> listItems = new ArrayList<>();
+    if (items != null) {
+      for (DynamicComputedField item : items) {
+        if (item != null && item.getType() == ComputedFieldType.LIST_FIELD) {
+          listItems.add(item.getListField());
+        }
+      }
+    }
+    return listItems;
   }
 
   /**

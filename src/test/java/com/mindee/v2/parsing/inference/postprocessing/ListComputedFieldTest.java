@@ -1,6 +1,8 @@
 package com.mindee.v2.parsing.inference.postprocessing;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;
@@ -63,5 +65,46 @@ class ListComputedFieldTest {
     String result = topLevel.toString();
 
     assertEquals(":my_list:\n  *\n    * a\n    * b", result);
+  }
+
+  @Test
+  @DisplayName("typed item getters return only the items of the requested type, in order")
+  void typedItems_whenMixedList_returnsOnlyMatchingItemsInOrder() {
+    ObjectComputedField objectItem = new ObjectComputedField(new ComputedFields(), null);
+    ListComputedField nestedList = new ListComputedField(List.of(simple("c")), null);
+
+    ListComputedField mixedList = new ListComputedField(
+      List
+        .of(
+          simple("a"),
+          new DynamicComputedField(ComputedFieldType.OBJECT_FIELD, null, null, objectItem),
+          simple("b"),
+          new DynamicComputedField(ComputedFieldType.LIST_FIELD, null, nestedList, null)
+        ),
+      null
+    );
+
+    var simpleItems = mixedList.getSimpleItems();
+    assertEquals(2, simpleItems.size());
+    assertEquals("a", simpleItems.get(0).getValue());
+    assertEquals("b", simpleItems.get(1).getValue());
+
+    var objectItems = mixedList.getObjectItems();
+    assertEquals(1, objectItems.size());
+    assertSame(objectItem, objectItems.get(0));
+
+    var listItems = mixedList.getListItems();
+    assertEquals(1, listItems.size());
+    assertSame(nestedList, listItems.get(0));
+  }
+
+  @Test
+  @DisplayName("typed item getters return empty lists when there are no items")
+  void typedItems_whenNoItems_returnsEmptyLists() {
+    ListComputedField listField = new ListComputedField(null, null);
+
+    assertTrue(listField.getSimpleItems().isEmpty());
+    assertTrue(listField.getObjectItems().isEmpty());
+    assertTrue(listField.getListItems().isEmpty());
   }
 }
